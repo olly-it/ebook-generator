@@ -1,7 +1,6 @@
 node_modules/
 backend/storage/
 frontend/dist/
-.env
 __pycache__/
 *.pyc
 .DS_Store
