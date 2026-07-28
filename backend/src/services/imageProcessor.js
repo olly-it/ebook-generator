@@ -2,8 +2,14 @@ const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
-const SCRIPT = path.resolve(__dirname, '../../../python/process_image.py');
-const PYTHON = () => process.env.PYTHON_CMD || 'python3';
+const PROJECT_ROOT = path.resolve(__dirname, '../../..');
+const SCRIPT = path.join(PROJECT_ROOT, 'python/process_image.py');
+const PYTHON = () => {
+  const cmd = process.env.PYTHON_CMD || 'python3';
+  // Relative paths (e.g. python/venv/bin/python3) resolve against the project
+  // root, so the .env keeps working when the project directory moves.
+  return cmd.includes(path.sep) && !path.isAbsolute(cmd) ? path.join(PROJECT_ROOT, cmd) : cmd;
+};
 
 function runPython(args) {
   return new Promise((resolve, reject) => {
